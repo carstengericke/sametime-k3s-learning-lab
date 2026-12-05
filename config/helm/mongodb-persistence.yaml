@@ -1,0 +1,7 @@
+# HCL Sametime 12.0.3
+# Embedded MongoDB persistent storage
+
+mongo:
+  persistence:
+    enabled: true
+    existingClaim: sametime-mongo-pvc

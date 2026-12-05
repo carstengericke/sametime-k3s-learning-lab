@@ -1,0 +1,23 @@
+# Local secrets and raw artifacts
+.env
+.env.*
+!.env.example
+**/custom-values.yaml
+**/rendered*.yaml
+**/*secret*.yaml
+**/*secret*.yml
+**/kubeconfig*
+*.pem
+*.key
+*.p12
+*.tar
+*.tgz
+*.zip
+*.log
+logs/*
+!logs/.gitkeep
+
+# Generated documentation formats
+*.docx
+*.pdf
+*.html

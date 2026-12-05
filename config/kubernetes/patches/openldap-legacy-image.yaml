@@ -1,0 +1,7 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: openldap
+          image: docker.io/bitnamilegacy/openldap:2.6.10
+          imagePullPolicy: IfNotPresent
