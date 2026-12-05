@@ -1,0 +1,3 @@
+# TN-2026-006 – Misurazione di base delle risorse
+
+Misurazione dopo l'avvio di tutti gli undici deployment, senza un test di carico della chat riuscito: 6,9 GiB di RAM, 1,1 GiB disponibili, 1,8 GiB di swap in uso su 4 GiB. Metriche dei container: Scanner 984 MiB, Community 567 MiB, Proxy 347 MiB, MongoDB 116 MiB, LDAP 3 MiB. Gli altri container usavano complessivamente 312 MiB. Totale 2329 MiB. Le metriche Kubernetes misurano il consumo dei container, mentre il consumo totale dell'host va rilevato a parte. I dati non costituiscono una raccomandazione di dimensionamento. L'ottimizzazione delle risorse e i test di carico sono previsti in seguito.
