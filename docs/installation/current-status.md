@@ -10,11 +10,11 @@ Stand: 2026-12-05
 - MongoDB-Backup erstellt, gzip/SHA256/Dry Run geprüft; tatsächlicher Restore noch offen.
 - Retain-StorageClass und MongoDB-PVC vorbereitet (06b5fb3); PVC Pending bis Consumer.
 - Helm-Overlay für MongoDB-Persistenz gerendert und versioniert (a705699), nicht angewendet. MongoDB weiterhin EmptyDir.
-- Traefik-Integration, HTTPS, Anmeldung und Chat noch offen.
+- Traefik-Integration und HTTPS geprüft. Ein späterer Login lieferte HTTP 200; Zwei-Benutzer-Chat und reproduzierbare Login-Bereitschaft bleiben offen.
 - Scanner zuletzt 988 MiB RAM; Host zuletzt 1,3 GiB verfügbar und 2 GiB Swap belegt. Momentaufnahme, keine Lastmessung.
 
 ## Nächster Schritt
-OpenLDAP starten, danach Ingress und HTTPS konfigurieren und Chat testen. MongoDB-Migration bewusst auf Phase 2 verschoben. Kein unvorbereitetes Helm Upgrade: MongoDB-Daten können bei Pod-Neuerstellung verloren gehen.
+Community-Startursache und Ende-zu-Ende-Readiness untersuchen, danach Zwei-Benutzer-Chat testen. MongoDB-Migration bleibt bewusst auf Phase 2 verschoben. Kein unvorbereitetes Helm Upgrade: MongoDB-Daten können bei Pod-Neuerstellung verloren gehen.
 
 <!-- openldap-validation-2026-12-05 -->
 ## OpenLDAP – Fortschritt 2026-12-05
@@ -23,3 +23,9 @@ Alle elf Deployments Running; LDAP-Administrator-Bind und Suche erfolgreich. Zwe
 ## Konsolidierter Stand 2026-12-05
 
 Alle elf Deployments Running; beide LDAP-Binds, HTTPS und Community-Login erfolgreich. Webclient-Anmeldung scheitert bei UserInfo. Policies als unbestätigte Hypothese im Backlog. MongoDB/LDAP weiterhin EmptyDir. Kein Produktionsbetrieb.
+
+## Pre-Cloud-Baseline v0.1.2
+
+Ein späterer Starttest zeigte zunächst HTTP 401, während der Proxy noch nicht mit Community verbunden war, und anschließend HTTP 200. Die Ursache des verzögerten Community-Starts ist offen; LDAP-Gruppen, Policies und Caches sind nicht nachgewiesen. Siehe [EXP-2026-001](../../experiments/EXP-2026-001-sametime-startup-and-login-readiness.md).
+
+Der Test verwendete `k3s-killall.sh` und war weder geordneter Shutdown noch Host-Reboot oder Persistenztest. MongoDB und LDAP bleiben auf `emptyDir`; tatsächlicher Restore, MongoDB-Migration und LDAP-Persistenz sind offen. Die geplante Cloud-Entwicklungsumgebung wurde noch nicht bereitgestellt.

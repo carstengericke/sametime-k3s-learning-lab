@@ -23,3 +23,5 @@ Validierung: Pods Ready, Webclient erreichbar, Anmeldung und Chat erfolgreich. S
 - [tls-certificates-and-secrets](tls-certificates-and-secrets.md)
 - [ldap-authentication](ldap-authentication.md)
 - [troubleshooting-sametime-login](troubleshooting-sametime-login.md)
+- [EXP-2026-001 – Start und Login-Bereitschaft](../../../experiments/EXP-2026-001-sametime-startup-and-login-readiness.md)
+- [TN-2026-014 – Temporäre Login-Fehler nach Sametime-Start](../../../technotes/TN-2026-014-temporary-login-failures-after-sametime-startup.md)

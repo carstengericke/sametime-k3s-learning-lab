@@ -4,6 +4,7 @@ Dokumentation auf Deutsch, HCL Cases auf Englisch. Markdown ist die führende Qu
 
 - docs/: Architektur, Installation, Konfiguration, Betrieb, Troubleshooting
 - technotes/: einzelne technische Erkenntnisse und Workarounds
+- experiments/: bereinigte Versuchsberichte mit Grenzen der Evidenz
 - cases/hcl/: Supportfälle mit lokaler ID, Status und später HCL-ID
 - scripts/: eigene Skripte, nach Zweck sortiert
 - config/: ausschließlich bereinigte Beispielkonfigurationen
@@ -32,6 +33,8 @@ Ein schrittweises Schulungs- und Evaluierungsprojekt: zuerst Sametime auf einem 
 - [Roadmap](ROADMAP.md)
 - [Lernpfad](docs/learning/README.md)
 - [Lab-Umgebung](docs/architecture/lab-environment.md)
+- [Architekturentscheidungen](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.md)
 - [Aktueller Installationsstand](docs/installation/current-status.md)
+- [Experiment EXP-2026-001](experiments/EXP-2026-001-sametime-startup-and-login-readiness.md)
 - [Sicherheitsrahmen](SECURITY.md)
 - [Dokumentationsstandard und Mitarbeit](CONTRIBUTING.md)

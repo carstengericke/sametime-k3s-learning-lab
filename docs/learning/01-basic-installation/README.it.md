@@ -24,3 +24,5 @@ Convalida: pod in stato Ready, client web raggiungibile, accesso e chat riusciti
 - [Certificati TLS e Secret](tls-certificates-and-secrets.it.md)
 - [Autenticazione LDAP](ldap-authentication.it.md)
 - [Diagnosi dei problemi di accesso a Sametime](troubleshooting-sametime-login.it.md)
+- [EXP-2026-001 – Avvio e disponibilità del login](../../../experiments/EXP-2026-001-sametime-startup-and-login-readiness.it.md)
+- [TN-2026-014 – Errori di accesso temporanei dopo l'avvio di Sametime](../../../technotes/TN-2026-014-temporary-login-failures-after-sametime-startup.it.md)

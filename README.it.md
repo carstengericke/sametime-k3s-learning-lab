@@ -4,6 +4,7 @@ La documentazione originale è in tedesco e i casi di supporto HCL sono in ingle
 
 - docs/: architettura, installazione, configurazione, esercizio e risoluzione dei problemi
 - technotes/: singole osservazioni tecniche e soluzioni temporanee
+- experiments/: rapporti di esperimento redatti con limiti delle evidenze
 - cases/hcl/: casi di supporto con ID locale, stato e futuro ID HCL
 - scripts/: script propri, organizzati per finalità
 - config/: esclusivamente configurazioni di esempio prive di dati sensibili
@@ -32,6 +33,8 @@ Un progetto di formazione e valutazione in più fasi. Prima si avvia Sametime su
 - [Roadmap](ROADMAP.it.md)
 - [Percorso formativo](docs/learning/README.it.md)
 - [Ambiente di laboratorio](docs/architecture/lab-environment.it.md)
+- [Decisioni architetturali](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.it.md)
 - [Stato dell'installazione](docs/installation/current-status.it.md)
+- [Esperimento EXP-2026-001](experiments/EXP-2026-001-sametime-startup-and-login-readiness.it.md)
 - [Sicurezza e ambito](SECURITY.it.md)
 - [Standard della documentazione e contributi](CONTRIBUTING.it.md)

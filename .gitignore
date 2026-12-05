@@ -13,6 +13,7 @@
 *.tar
 *.tgz
 *.zip
+*.bundle
 *.log
 logs/*
 !logs/.gitkeep

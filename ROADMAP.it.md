@@ -13,19 +13,29 @@ Aggiornata al 2026-12-05.
 ## Priorità attuali
 
 - [x] Risolvere il problema dell'immagine OpenLDAP (soluzione temporanea di laboratorio, bind amministrativo e ricerca verificati)
-- [ ] Integrare Traefik e l'Ingress di Sametime
-- [ ] Configurare HTTPS per il laboratorio
+- [x] Integrare Traefik e l'Ingress di Sametime
+- [x] Configurare HTTPS per il laboratorio
+- [x] Osservare almeno un login riuscito con HTTP 200
 - [ ] Far accedere due utenti di prova e verificare la chat
+- [ ] Esaminare l'avvio ritardato di Community e la readiness end-to-end
 - [ ] Documentare l'installazione con passaggi riproducibili
+- [ ] Predisporre il riferimento di sviluppo cloud dopo aver chiarito i punti aperti di ADR-0001
+- [ ] Convalidare il tutorial in modo indipendente su `devlab01`
 - [ ] Contrassegnare il traguardo v0.2.0 dopo il superamento del test funzionale
 
 La migrazione MongoDB e la persistenza LDAP rientrano nella fase 2. Autenticazione, isolamento di rete e ulteriore hardening rientrano nella fase 3. I rischi critici possono richiedere interventi anticipati.
 
 Vedere il [percorso formativo](docs/learning/README.it.md) e lo [stato dell'installazione](docs/installation/current-status.it.md).
 
-<!-- ldap-user-bind-pending -->
-- [ ] Verificare il bind LDAP con entrambi gli utenti di prova
+<!-- ldap-user-bind-validated -->
+- [x] Verificare il bind LDAP con entrambi gli utenti di prova
 
 ## Traguardo intermedio v0.1.1
 
 L'infrastruttura di base è operativa. La fase 1 resta aperta. Per UserInfo, policy e chat, vedere il [backlog](BACKLOG.it.md). Entrambi i bind LDAP e Traefik/HTTPS sono stati verificati con esito positivo.
+
+## Traguardo pre-cloud v0.1.2 – Baseline del laboratorio esplorativo
+
+Preparato per la revisione: backup Git e migrazione sicura sulla cronologia pubblica, flusso di lavoro su più workstation, esperimento EXP-2026-001, rischi documentati relativi ad avvio/readiness e persistenza, nonché separazione degli ambienti di sviluppo e convalida. Il traguardo non crea risorse cloud. Commit e tag `v0.1.2` verranno creati soltanto dopo revisione e approvazione esplicita.
+
+Prima del provisioning cloud restano da definire tipo di VM, sistema operativo, supporto HCL, modello SSH per Codex e criteri di costo e sicurezza. Vedere [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.it.md).

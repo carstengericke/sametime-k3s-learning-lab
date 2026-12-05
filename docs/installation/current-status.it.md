@@ -10,12 +10,12 @@ Aggiornato al 2026-12-05.
 - Backup MongoDB creato, con verifica gzip, SHA256 e simulazione. Resta da provare un ripristino effettivo.
 - StorageClass con policy Retain e PVC MongoDB predisposti (06b5fb3). PVC in Pending fino all'uso da parte di un pod.
 - Overlay Helm per la persistenza MongoDB generato e versionato (a705699), ancora da applicare. MongoDB continua a usare EmptyDir.
-- Integrazione Traefik, HTTPS, accesso e chat ancora da verificare in questa fase.
+- Integrazione Traefik e HTTPS verificate. Un login successivo ha restituito HTTP 200; chat tra due utenti e disponibilità riproducibile del login restano aperte.
 - Ultima rilevazione: lo Scanner usava 988 MiB di RAM. Sull'host erano disponibili 1,3 GiB e risultavano occupati 2 GiB di swap. Si tratta di una misurazione puntuale, senza test di carico.
 
 ## Passo successivo
 
-Avviare OpenLDAP, poi configurare Ingress e HTTPS e provare la chat. La migrazione di MongoDB è rinviata alla fase 2. Preparare con cura ogni aggiornamento Helm: la ricreazione del pod può causare la perdita dei dati MongoDB.
+Esaminare la causa dell'avvio di Community e la readiness end-to-end, quindi provare la chat tra due utenti. La migrazione di MongoDB resta rinviata alla fase 2. Preparare con cura ogni aggiornamento Helm: la ricreazione del pod può causare la perdita dei dati MongoDB.
 
 <!-- openldap-validation-2026-12-05 -->
 ## OpenLDAP – Avanzamento al 2026-12-05
@@ -25,3 +25,9 @@ Tutti gli undici deployment erano Running. Bind amministrativo e ricerca LDAP ri
 ## Stato consolidato al 2026-12-05
 
 Tutti gli undici deployment sono Running. Entrambi i bind LDAP, HTTPS e l'accesso a Community sono riusciti. L'accesso dal client web fallisce nella fase UserInfo. Le policy sono un'ipotesi ancora da confermare nel backlog. MongoDB e LDAP usano ancora EmptyDir. L'installazione resta un ambiente di laboratorio.
+
+## Baseline pre-cloud v0.1.2
+
+Un test di avvio successivo ha mostrato prima HTTP 401, mentre il Proxy non era ancora connesso a Community, e poi HTTP 200. La causa dell'avvio ritardato di Community è aperta; gruppi LDAP, policy e cache non sono dimostrati. Vedere [EXP-2026-001](../../experiments/EXP-2026-001-sametime-startup-and-login-readiness.it.md).
+
+Il test ha usato `k3s-killall.sh` e non era un arresto ordinato, un riavvio dell'host o un test di persistenza. MongoDB e LDAP restano su `emptyDir`; ripristino effettivo, migrazione MongoDB e persistenza LDAP sono aperti. L'ambiente di sviluppo cloud pianificato non è stato ancora predisposto.
