@@ -67,3 +67,7 @@ erzwingt standardmäßig keine entsprechende Speicherplatzquote.
 ## Referenzen
 
 - Kubernetes-Manifest: config/kubernetes/sametime-files-pvc.yaml
+
+## Nachtrag – Rocky-Lab mit 12.0.4
+
+Auch das Chat-only-Single-Node-Chart 12.0.4 referenzierte `sametime-files-pvc` ohne eigene Definition. Das vorhandene 10-GiB-Manifest wurde vor Helm angewendet. Der PVC wechselte von `Pending` auf `Bound`, Files erreichte `2/2 Ready`. Ein Upload- oder Restore-Test ist damit noch nicht durchgeführt. Siehe [TN-2026-018](TN-2026-018-sametime-12.0.4-chat-only-installation-and-startup.md).

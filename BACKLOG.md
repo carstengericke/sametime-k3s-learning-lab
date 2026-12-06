@@ -22,13 +22,13 @@ Stand: 2026-12-05. Phase 1 wird erst nach erfolgreichem Chat-Test abgeschlossen.
 | BL-016 | GitHub-Basismigration inklusive Prüfung der Git-Historie | Übergreifend | Erledigt; laufende Pre-Push-Prüfung bleibt Pflicht |
 | BL-017 | Produktive Eignung und HCL-Supportfähigkeit | 5 | Offen |
 | BL-018 | Community-Startursache, Proxy-Readiness und HTTP-Status untersuchen | 1/4 | Offen |
-| BL-019 | Hetzner-VM, OS, HCL-Support und Codex-SSH vor Bereitstellung klären | Übergreifend | Offen; keine Cloud-Ressourcen erstellt |
+| BL-019 | HCL-Support und Codex-SSH für die Cloud-Entwicklungsreferenz klären | Übergreifend | Offen; IONOS-VM und Rocky Linux 9 erprobt |
 | BL-020 | Tutorial unabhängig auf unverändertem `devlab01` validieren | 1/4 | Offen |
 
 ## BL-008 – Teilaufgaben
 
 Grundlagen und lesende Bestandsaufnahme abgeschlossen. Offen: RuntimeDefault und Profile Stacking, SIGTERM/SIGURG, ptrace, unabhängige Reproduktion, gezielte Profile, Abhilfe und positive/negative Sicherheitstests. Keine Änderungen am laufenden Cluster.
 
-## Pre-Cloud-Blocker
+## Cloud-Lab und Persistenz
 
-BL-019 ist vor jeder Cloud-Bereitstellung zu bearbeiten. Die Bereitstellung selbst gehört nicht zum Meilenstein v0.1.2. Für Persistenztests gelten BL-005 bis BL-007; weder der erzwungene K3s-Neustart noch ein Host-Reboot liefern bislang einen Persistenznachweis.
+Die Cloud-Bereitstellung folgte auf die Baseline v0.1.2. BL-019 erfasst die verbleibenden Fragen zum Cloud-Lab. Die Persistenztests sind in BL-005 bis BL-007 erfasst. Ein Nachweis durch einen erzwungenen K3s-Neustart oder einen Host-Reboot steht weiterhin aus.

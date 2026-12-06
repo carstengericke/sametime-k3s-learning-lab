@@ -22,13 +22,13 @@ Aggiornato al 2026-12-05. La fase 1 si concluderà dopo il superamento del test 
 | BL-016 | Completare la migrazione GitHub di base verificando la cronologia Git | Trasversale | Completata; controllo pre-push sempre obbligatorio |
 | BL-017 | Valutare l'idoneità alla produzione e il supporto HCL | 5 | Aperta |
 | BL-018 | Esaminare causa dell'avvio di Community, readiness del Proxy e stato HTTP | 1/4 | Aperta |
-| BL-019 | Chiarire VM Hetzner, OS, supporto HCL e SSH per Codex prima del provisioning | Trasversale | Aperta; nessuna risorsa cloud creata |
+| BL-019 | Chiarire il supporto HCL e l'accesso SSH per Codex nel riferimento di sviluppo cloud | Trasversale | Aperta; VM IONOS e Rocky Linux 9 provati |
 | BL-020 | Convalidare il tutorial in modo indipendente su `devlab01` invariato | 1/4 | Aperta |
 
 ## BL-008 – Sottoattività
 
 Completati lo studio delle basi e la ricognizione in sola lettura. Restano da esaminare RuntimeDefault e la sovrapposizione dei profili, SIGTERM e SIGURG, ptrace, la riproduzione indipendente, i profili mirati, le misure correttive e i test di sicurezza positivi e negativi. Questa attività non prevede modifiche al cluster in esercizio.
 
-## Blocchi pre-cloud
+## Laboratorio cloud e persistenza
 
-BL-019 deve essere affrontata prima di qualsiasi provisioning cloud. Il provisioning non fa parte del traguardo v0.1.2. Per i test di persistenza valgono BL-005, BL-006 e BL-007; né il riavvio forzato di K3s né un riavvio dell'host costituiscono finora una prova di persistenza.
+Il provisioning cloud è avvenuto dopo la baseline v0.1.2. BL-019 raccoglie i punti aperti per il laboratorio cloud. I test di persistenza sono descritti in BL-005, BL-006 e BL-007. Resta da dimostrare la persistenza dopo un riavvio forzato di K3s o un riavvio dell'host.

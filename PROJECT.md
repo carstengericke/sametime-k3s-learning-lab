@@ -9,7 +9,7 @@ Administratoren, technische Berater und Lernende mit Interesse an Sametime, Linu
 ## Vorgehen
 Zuerst eine funktionierende Chat-Installation, anschließend Persistenz, Sicherheit, Betrieb und die Evaluierung produktiver Kundenumgebungen. Fehler, Hypothesen, Tests und Workarounds sind ausdrücklich Teil des Lernpfads. Jede Phase baut auf den vorherigen auf.
 
-Der Mac dient der Administration und Repository-Pflege. Eine noch zu definierende Hetzner-Cloud-VM ist als Entwicklungsreferenz vorgesehen; das bestehende Ubuntu-Lab `devlab01` bleibt bis zur unabhängigen Tutorialvalidierung unverändert. Details und offene Voraussetzungen stehen in [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.md). Es wurden noch keine Cloud-Ressourcen erstellt.
+Der Mac dient der Administration und Repository-Pflege. Als Entwicklungs- und Schulungsreferenz dient ein Rocky-Linux-9-Lab mit Sametime 12.0.4 auf einer IONOS-VM. Das Ubuntu-Lab `devlab01` bleibt bis zur unabhängigen Tutorialvalidierung unverändert. Details und offene Punkte stehen in [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.md).
 
 ## Abgrenzung
 Das Lab ist keine produktionsreife Referenzarchitektur. HCL-Supportfähigkeit und Eignung von K3s für Kunden werden erst später geprüft. Sicherheitsrisiken werden früh dokumentiert; ihre Behebung wird nach Risiko und Lernphase priorisiert. Das Lab bleibt in einer vertrauenswürdigen Testumgebung ohne produktive Daten.

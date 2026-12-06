@@ -32,6 +32,8 @@ Un progetto di formazione e valutazione in più fasi. Prima si avvia Sametime su
 - [Visione del progetto](PROJECT.it.md)
 - [Roadmap](ROADMAP.it.md)
 - [Percorso formativo](docs/learning/README.it.md)
+- [Installare Sametime 12.0.4 su Rocky Linux 9](docs/installation/sametime-12.0.4-rocky9.it.md)
+  - [Facoltativo: predisporre una VM Rocky su IONOS](docs/installation/ionos-rocky9-k3s.it.md)
 - [Ambiente di laboratorio](docs/architecture/lab-environment.it.md)
 - [Decisioni architetturali](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.it.md)
 - [Stato dell'installazione](docs/installation/current-status.it.md)

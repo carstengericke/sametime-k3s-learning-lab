@@ -1,6 +1,10 @@
 # Stato dell'installazione
 
-Aggiornato al 2026-12-05.
+## Laboratorio Rocky Linux 9 con Sametime 12.0.4 · 2026-12-06
+
+Dopo la reinstallazione con SELinux Enforcing, tutti i 15 pod erano Ready e sei PVC erano Bound. Community leggeva entrambi i file delle policy e risolveva OpenLDAP tramite DNS. Entrambi gli account di prova hanno effettuato l'accesso via web separatamente. Restano da verificare la chat tra due utenti, un aggiornamento Helm con il post-renderer e il ripristino. Vedere il [tutorial Rocky](sametime-12.0.4-rocky9.it.md) e la [nota tecnica su SELinux](../../technotes/TN-2026-020-selinux-and-sametime-policy-pvc.it.md).
+
+## Laboratorio Ubuntu con Sametime 12.0.3 · 2026-12-05
 
 - K3s e Helm funzionanti. Chart di Sametime installato.
 - 16 immagini HCL importate localmente in containerd. La procedura non è stata verificata come standard HCL.

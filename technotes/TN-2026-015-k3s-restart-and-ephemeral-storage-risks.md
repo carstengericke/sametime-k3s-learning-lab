@@ -29,3 +29,7 @@ Vor destruktiven Persistenztests sind Testdaten, ein tatsächlich wiederherstell
 ## Validierung und Einschränkungen
 
 Der erzwungene Neustart liefert keinen Persistenznachweis. Ein Host-Reboot wurde in diesem Zusammenhang nicht als Persistenztest dokumentiert. Die Retain-Policy schützt ein bereitgestelltes Volume nicht automatisch vor Anwendungsfehlern, Knotenverlust oder fehlendem Backup. Bis Restore und Migration praktisch nachgewiesen sind, bleiben MongoDB- und LDAP-Daten im Lab als gefährdet einzustufen.
+
+## Nachtrag – Rocky-Lab mit 12.0.4
+
+Die frische Installation auf Rocky mit Sametime 12.0.4 zeigte gebundene Daten- und Log-PVCs für MongoDB. Eine Migration aus dem alten Ubuntu-Lab fand dabei nicht statt. Persistenz nach Pod-Neuerstellung und Restore bleiben offen. Siehe [TN-2026-018](TN-2026-018-sametime-12.0.4-chat-only-installation-and-startup.md).

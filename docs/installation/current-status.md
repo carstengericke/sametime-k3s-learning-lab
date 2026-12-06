@@ -1,6 +1,10 @@
 # Installationsstand
 
-Stand: 2026-12-05
+## Rocky-Linux-9-Lab mit Sametime 12.0.4 · 2026-12-06
+
+Beim Neuaufbau unter SELinux Enforcing waren alle 15 Pods Ready und sechs PVCs Bound. Community konnte beide Policy-Dateien lesen und OpenLDAP per DNS auflösen. Beide Testkonten meldeten sich einzeln über den Webclient an. Offen sind der Zwei-Benutzer-Chat, ein Helm-Upgrade mit Post-Renderer und ein Restore-Test. Siehe [Rocky-Tutorial](sametime-12.0.4-rocky9.md) und [SELinux-Technote](../../technotes/TN-2026-020-selinux-and-sametime-policy-pvc.md).
+
+## Ubuntu-Lab mit Sametime 12.0.3 · 2026-12-05
 
 - K3s und Helm funktionsfähig; Sametime-Chart installiert.
 - 16 HCL-Images lokal in containerd importiert; kein verifiziertes HCL-Standardverfahren.

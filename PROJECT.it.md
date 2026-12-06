@@ -12,7 +12,7 @@ Amministratori, consulenti tecnici e persone che vogliono imparare a usare Samet
 
 Prima si rende operativa un'installazione della chat. Poi si affrontano persistenza, sicurezza, esercizio e valutazione degli ambienti di produzione dei clienti. Errori, ipotesi, test e soluzioni temporanee fanno parte del percorso. Ogni fase si basa sulle precedenti.
 
-Il Mac viene usato per amministrazione e manutenzione del repository. Una VM Hetzner Cloud ancora da definire è prevista come riferimento di sviluppo; il laboratorio Ubuntu esistente `devlab01` resta invariato fino alla convalida indipendente del tutorial. I dettagli e i prerequisiti aperti sono descritti in [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.it.md). Non è stata ancora creata alcuna risorsa cloud.
+Il Mac viene usato per amministrazione e manutenzione del repository. Il riferimento per sviluppo e formazione è un laboratorio Rocky Linux 9 con Sametime 12.0.4 su una VM IONOS. Il laboratorio Ubuntu `devlab01` resta invariato fino alla convalida indipendente del tutorial. I dettagli e i punti aperti sono descritti in [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.it.md).
 
 ## Ambito
 

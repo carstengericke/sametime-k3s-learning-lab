@@ -29,3 +29,7 @@ Prima di test distruttivi sulla persistenza servono dati di prova, un backup rea
 ## Convalida e limiti
 
 Il riavvio forzato non costituisce una prova di persistenza. In questo contesto non è stato documentato alcun riavvio dell'host come test di persistenza. La policy Retain non protegge automaticamente un volume già predisposto da errori applicativi, perdita del nodo o assenza di backup. Finché ripristino e migrazione non saranno dimostrati in pratica, i dati MongoDB e LDAP del laboratorio devono essere considerati a rischio.
+
+## Aggiornamento – laboratorio Rocky con 12.0.4
+
+La nuova installazione su Rocky con Sametime 12.0.4 ha mostrato PVC MongoDB per dati e log in stato `Bound`. Non è stata eseguita una migrazione dal precedente laboratorio Ubuntu. Persistenza dopo la ricreazione dei pod e ripristino restano da verificare. Vedere [TN-2026-018](TN-2026-018-sametime-12.0.4-chat-only-installation-and-startup.it.md).

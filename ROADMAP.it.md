@@ -16,10 +16,11 @@ Aggiornata al 2026-12-05.
 - [x] Integrare Traefik e l'Ingress di Sametime
 - [x] Configurare HTTPS per il laboratorio
 - [x] Osservare almeno un login riuscito con HTTP 200
-- [ ] Far accedere due utenti di prova e verificare la chat
+- [x] Verificare l'accesso separato di entrambi gli utenti di prova nel laboratorio Rocky
+- [ ] Verificare la chat tra i due utenti di prova
 - [ ] Esaminare l'avvio ritardato di Community e la readiness end-to-end
-- [ ] Documentare l'installazione con passaggi riproducibili
-- [ ] Predisporre il riferimento di sviluppo cloud dopo aver chiarito i punti aperti di ADR-0001
+- [x] Documentare l'installazione su Rocky e provare la reinstallazione nel laboratorio di sviluppo
+- [x] Predisporre il riferimento di sviluppo cloud con Rocky Linux e Sametime 12.0.4
 - [ ] Convalidare il tutorial in modo indipendente su `devlab01`
 - [ ] Contrassegnare il traguardo v0.2.0 dopo il superamento del test funzionale
 
@@ -38,4 +39,4 @@ L'infrastruttura di base è operativa. La fase 1 resta aperta. Per UserInfo, pol
 
 Preparato per la revisione: backup Git e migrazione sicura sulla cronologia pubblica, flusso di lavoro su più workstation, esperimento EXP-2026-001, rischi documentati relativi ad avvio/readiness e persistenza, nonché separazione degli ambienti di sviluppo e convalida. Il traguardo non crea risorse cloud. Commit e tag `v0.1.2` verranno creati soltanto dopo revisione e approvazione esplicita.
 
-Prima del provisioning cloud restano da definire tipo di VM, sistema operativo, supporto HCL, modello SSH per Codex e criteri di costo e sicurezza. Vedere [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.it.md).
+I punti ancora aperti per il riferimento di sviluppo cloud ora operativo sono descritti in [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.it.md).

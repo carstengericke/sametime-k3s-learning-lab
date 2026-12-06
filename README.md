@@ -32,6 +32,8 @@ Ein schrittweises Schulungs- und Evaluierungsprojekt: zuerst Sametime auf einem 
 - [Projektvision](PROJECT.md)
 - [Roadmap](ROADMAP.md)
 - [Lernpfad](docs/learning/README.md)
+- [Sametime 12.0.4 auf Rocky Linux 9 installieren](docs/installation/sametime-12.0.4-rocky9.md)
+  - [Optional: Rocky-VM bei IONOS bereitstellen](docs/installation/ionos-rocky9-k3s.md)
 - [Lab-Umgebung](docs/architecture/lab-environment.md)
 - [Architekturentscheidungen](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.md)
 - [Aktueller Installationsstand](docs/installation/current-status.md)

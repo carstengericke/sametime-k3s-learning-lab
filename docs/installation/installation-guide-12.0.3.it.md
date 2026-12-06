@@ -2,50 +2,24 @@
 
 Aggiornato al 2026-12-05. Registra la procedura provata nel laboratorio. Per ripetere l'installazione da zero servono ulteriori verifiche, così come per l'uso in produzione.
 
-## AppArmor e prima messa in funzione
+## Prima messa in funzione e profili di sicurezza Linux
 
-Il Sametime on K3s Learning Lab adotta un approccio formativo graduale:
+La prima installazione mira a ottenere un laboratorio riproducibile. AppArmor su Ubuntu e SELinux su Rocky Linux aggiungono controlli di accesso. In caso di errore, esaminare separatamente il meccanismo coinvolto.
 
-**Fallo funzionare. Capisci come funziona. Rendilo sicuro.
-Rendilo affidabile.**
+### Avvio rapido su una VM di prova isolata
 
-La prima fase si concentra sull'installazione e sulla messa in funzione di Sametime.
+Per un confronto temporaneo destinato a chi inizia, si può sospendere l'applicazione del controllo interessato. Su Ubuntu, se possibile, impostare solo il profilo AppArmor coinvolto su `Complain`. Su Rocky Linux, usare SELinux in modalità `Permissive`. I meccanismi rimangono caricati e forniscono indicazioni per la diagnosi. Usare questo percorso solo con dati di prova e senza aperture in ingresso. L'intero percorso di avvio rapido non è stato ancora convalidato separatamente.
 
-I meccanismi di sicurezza di Linux, come AppArmor, possono rendere più difficile la diagnosi dei problemi, soprattutto per chi si avvicina a Kubernetes.
-
-### Laboratorio di avvio rapido
-
-In un ambiente formativo isolato e non produttivo, è possibile disattivare temporaneamente AppArmor per ottenere un'installazione di riferimento funzionante.
-
-Si consiglia una macchina virtuale Ubuntu separata, poiché la disattivazione globale riguarda anche le applicazioni al di fuori di Kubernetes.
-
-Questo percorso di installazione è sperimentale e deve essere ancora convalidato completamente.
+Dopo il primo test riuscito, riattivare l'applicazione delle protezioni e modificare una sola impostazione alla volta. Ripetere le verifiche di avvio dei database, ricreazione dei pod, LDAP e login web. In caso di blocchi, confrontare gli eventi di audit con gli accessi effettivi ai file. Provare l'accesso esterno solo con le protezioni previste attive.
 
 ### Laboratorio con protezioni attive
 
-AppArmor rimane attivo durante l'installazione. Eventuali blocchi di sicurezza vengono studiati e documentati sistematicamente.
-
-Questo percorso corrisponde all'installazione eseguita finora sul portatile Ubuntu.
-
-### Formazione successiva sulla sicurezza
-
-Nella fase 3, AppArmor viene riattivato se necessario e l'installazione viene verificata nuovamente.
-
-Si esaminano in particolare i seguenti scenari:
-
-- Prima inizializzazione di MongoDB e OpenLDAP
-- Riavvio dei container
-- Ricreazione dei pod
-- Backup e ripristino
-- Aggiornamenti Helm
-- Arresto controllato
-
-La disattivazione temporanea di AppArmor è limitata a questa fase di laboratorio. Per la produzione occorrono altre misure.
-
-### Approfondimenti
+Sul portatile Ubuntu AppArmor era attivo. Su Rocky Linux 9 il login web è stato confermato con SELinux in modalità `Enforcing`, dopo aver allineato i livelli SELinux del PVC condiviso delle policy e del pod Community.
 
 - [AppArmor – Fondamenti e risoluzione dei problemi](../learning/03-security/apparmor-fundamentals-and-troubleshooting.it.md)
+- [SELinux – Fondamenti e risoluzione dei problemi](../learning/03-security/selinux-fundamentals-and-troubleshooting.it.md)
 - [TN-2026-009 – Segnale negato da AppArmor](../../technotes/TN-2026-009-apparmor-container-signal-denied.it.md)
+- [TN-2026-020 – SELinux e PVC condiviso delle policy](../../technotes/TN-2026-020-selinux-and-sametime-policy-pvc.it.md)
 
 ## Passaggi di installazione
 

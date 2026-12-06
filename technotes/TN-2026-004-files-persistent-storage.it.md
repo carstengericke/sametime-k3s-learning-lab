@@ -59,3 +59,7 @@ La capacità di 10 GiB è stata scelta per l'ambiente di test. Non corrisponde a
 ## Riferimenti
 
 - Manifest Kubernetes: config/kubernetes/sametime-files-pvc.yaml
+
+## Aggiornamento – laboratorio Rocky con 12.0.4
+
+Anche il chart 12.0.4 Chat-only a nodo singolo faceva riferimento a `sametime-files-pvc` senza definirlo. Il manifest esistente da 10 GiB è stato applicato prima di Helm. Il PVC è passato da `Pending` a `Bound` e Files ha raggiunto `2/2 Ready`. Caricamento dei file e ripristino restano da provare. Vedere [TN-2026-018](TN-2026-018-sametime-12.0.4-chat-only-installation-and-startup.it.md).

@@ -15,10 +15,11 @@ Stand: 2026-12-05
 - [x] Traefik und Sametime-Ingress integrieren
 - [x] HTTPS für das Lab bereitstellen
 - [x] Mindestens einen erfolgreichen HTTP-200-Login beobachten
-- [ ] Zwei Testbenutzer anmelden und Chat testen
+- [x] Beide Testbenutzer einzeln im Rocky-Lab anmelden
+- [ ] Chat zwischen beiden Testbenutzern prüfen
 - [ ] Verzögerten Community-Start und Ende-zu-Ende-Readiness untersuchen
-- [ ] Installationsanleitung reproduzierbar dokumentieren
-- [ ] Cloud-Entwicklungsreferenz nach Klärung der offenen ADR-0001-Punkte bereitstellen
+- [x] Rocky-Installationsablauf dokumentieren und Neuaufbau im Entwicklungslab erproben
+- [x] Cloud-Entwicklungsreferenz mit Rocky Linux und Sametime 12.0.4 bereitstellen
 - [ ] Tutorial unabhängig auf `devlab01` validieren
 - [ ] Meilenstein v0.2.0 nach erfolgreichem Funktionstest markieren
 
@@ -37,4 +38,4 @@ Basisinfrastruktur betriebsbereit. Phase 1 bleibt offen; UserInfo, Policies und 
 
 Zur Freigabe vorbereitet: Git-Backup und sichere Migration auf die öffentliche Historie, Multi-Workstation-Ablauf, Experiment EXP-2026-001, dokumentiertes Startup-/Readiness-Risiko, Persistenzgrenzen sowie die Trennung von Entwicklungs- und Validierungsumgebung. Der Meilenstein erstellt keine Cloud-Ressourcen. Commit und Tag `v0.1.2` erfolgen erst nach Review und ausdrücklicher Freigabe.
 
-Offen vor Cloud-Bereitstellung: VM-Typ, Betriebssystem, HCL-Supportfähigkeit, Codex-SSH-Modell, Kosten- und Sicherheitsrahmen. Siehe [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.md).
+Die offenen Punkte der inzwischen eingerichteten Cloud-Entwicklungsreferenz stehen in [ADR-0001](docs/architecture/decisions/ADR-0001-separate-development-and-validation-environments.md).

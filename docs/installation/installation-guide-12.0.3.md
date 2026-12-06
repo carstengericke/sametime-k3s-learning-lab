@@ -2,69 +2,24 @@
 
 Stand 2026-12-05. Getesteter Lab-Ablauf, keine vollständige Neuinstallationsanleitung und keine Produktionsfreigabe.
 
-## AppArmor und die Erstinbetriebnahme
+## Erstinbetriebnahme und Linux-Sicherheitsprofile
 
-Das Sametime on K3s Learning Lab verfolgt einen
-schrittweisen Lernansatz:
+Für die erste Installation steht ein reproduzierbarer Lab-Stand im Vordergrund. AppArmor unter Ubuntu und SELinux unter Rocky Linux sind zusätzliche Zugriffskontrollen. Bei einem Fehler lohnt es sich, die betroffene Schutzschicht einzeln zu untersuchen.
 
-**Make it work. Understand it. Make it secure.
-Make it reliable.**
+### Quick Start auf einer isolierten Test-VM
 
-Im ersten Lernabschnitt steht die erfolgreiche
-Installation und Inbetriebnahme von Sametime im
-Vordergrund.
+Für einen befristeten Einsteiger-Vergleich kann die Durchsetzung des betroffenen Schutzmechanismus vorübergehend ausgesetzt werden. Unter Ubuntu nach Möglichkeit nur das betroffene AppArmor-Profil in `Complain` versetzen. Unter Rocky Linux dafür SELinux in `Permissive` verwenden. Die jeweiligen Schutzmechanismen bleiben geladen und liefern Hinweise für die Diagnose. Diesen Lernpfad nur mit Testdaten und ohne eingehende Freigaben verwenden. Der vollständige Quick-Start-Pfad wurde noch nicht separat validiert.
 
-Linux-Sicherheitsmechanismen wie AppArmor können
-zusätzliche Herausforderungen verursachen, die
-insbesondere für Kubernetes-Einsteiger die
-Fehlersuche erschweren.
+Nach einem erfolgreichen Grundtest die Durchsetzung wieder aktivieren und jeweils eine Einstellung ändern. Start der Datenbanken, Pod-Neuerstellung, LDAP und Weblogin erneut prüfen. Bei Blockierungen Audit-Hinweise und tatsächliche Dateizugriffe vergleichen. Externen Zugriff erst mit den vorgesehenen Schutzmaßnahmen testen.
 
-### Quick Start Lab
+### Lab mit aktiver Durchsetzung
 
-Für eine isolierte, nicht produktive Lernumgebung
-kann AppArmor vorübergehend deaktiviert werden,
-um eine funktionierende Referenzinstallation
-aufzubauen.
-
-Hierfür wird eine separate Ubuntu-VM empfohlen,
-da eine globale Deaktivierung auch Anwendungen
-außerhalb von Kubernetes betrifft.
-
-Dieser Installationspfad ist experimentell und
-wurde noch nicht vollständig validiert.
-
-### Security-enabled Lab
-
-AppArmor bleibt während der Installation aktiv.
-Auftretende Sicherheitsblockierungen werden
-systematisch untersucht und dokumentiert.
-
-Dieser Weg entspricht unserer bisherigen
-Installation auf dem Ubuntu-Laptop.
-
-### Anschließende Sicherheitsschulung
-
-In Phase 3 wird AppArmor bei Bedarf wieder
-aktiviert und die Installation erneut überprüft.
-
-Dabei werden insbesondere folgende Szenarien
-untersucht:
-
-- Erstinitialisierung von MongoDB und OpenLDAP
-- Neustart von Containern
-- Neuerstellung von Pods
-- Backup und Restore
-- Helm Upgrades
-- Kontrolliertes Herunterfahren
-
-Die vorübergehende Deaktivierung von AppArmor
-ist keine dauerhafte Problemlösung und keine
-Empfehlung für produktive Installationen.
-
-### Weiterführende Dokumentation
+Der Ubuntu-Laptop lief mit AppArmor. Auf Rocky Linux 9 wurde der Weblogin mit SELinux im Modus `Enforcing` bestätigt, nachdem der gemeinsame Policy-PVC und der Community-Pod passende SELinux-Level verwendeten.
 
 - [AppArmor – Grundlagen und Troubleshooting](../learning/03-security/apparmor-fundamentals-and-troubleshooting.md)
+- [SELinux – Grundlagen und Fehlersuche](../learning/03-security/selinux-fundamentals-and-troubleshooting.md)
 - [TN-2026-009 – AppArmor Signal Denied](../../technotes/TN-2026-009-apparmor-container-signal-denied.md)
+- [TN-2026-020 – SELinux und der gemeinsame Sametime-Policy-PVC](../../technotes/TN-2026-020-selinux-and-sametime-policy-pvc.md)
 
 ## Installationsschritte
 
